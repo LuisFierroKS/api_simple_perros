@@ -1,0 +1,160 @@
+========================================================================
+             INSTRUCCIONES DE USO - API SIMPLE DE PERROS 🐶
+========================================================================
+
+Esta es una API REST simple construida con Node.js, Express y SQLite para 
+gestionar información de perros.
+
+------------------------------------------------------------------------
+1. REQUISITOS PREVIOS
+------------------------------------------------------------------------
+Asegúrate de tener instalado Node.js en tu sistema (versión 16 o superior recomendada).
+
+------------------------------------------------------------------------
+2. INSTALACIÓN Y EJECUCIÓN
+------------------------------------------------------------------------
+Para levantar la API localmente, ejecuta los siguientes comandos en tu terminal:
+
+A) Abrir una terminal en la carpeta de este proyecto.
+B) Instalar las dependencias de Node.js:
+   npm install
+
+C) Iniciar el servidor:
+   npm start
+   o para modo desarrollo (recarga automática al guardar cambios):
+   npm run dev
+
+El servidor se iniciará en: http://localhost:3000
+
+*Nota: La primera vez que inicies el servidor, se creará automáticamente el 
+archivo "perros.db" y se llenará con 5 perros de prueba basándose en el script "schema.sql".*
+
+------------------------------------------------------------------------
+3. DETALLE DE LOS ENDPOINTS (RUTAS)
+------------------------------------------------------------------------
+
+Las peticiones deben realizarse a la dirección base: http://localhost:3000
+
+---
+A) Obtener todos los perros
+   Método: GET
+   Ruta: /api/perros
+   Filtro Opcional (Query Parameter): ?raza=nombre_raza
+   
+   Ejemplo de URL:
+   http://localhost:3000/api/perros
+   http://localhost:3000/api/perros?raza=Golden
+   
+   Respuesta exitosa (200 OK):
+   [
+     {
+       "id": 1,
+       "nombre": "Firulais",
+       "raza": "Mestizo",
+       "edad": 3,
+       "peso": 12.5,
+       "creado_en": "2026-07-13 16:00:00"
+     },
+     ...
+   ]
+
+---
+B) Obtener un perro por su ID
+   Método: GET
+   Ruta: /api/perros/:id
+   
+   Ejemplo de URL:
+   http://localhost:3000/api/perros/1
+   
+   Respuesta exitosa (200 OK):
+   {
+     "id": 1,
+     "nombre": "Firulais",
+     "raza": "Mestizo",
+     "edad": 3,
+     "peso": 12.5,
+     "creado_en": "2026-07-13 16:00:00"
+   }
+
+---
+C) Registrar un nuevo perro
+   Método: POST
+   Ruta: /api/perros
+   Headers: Content-Type: application/json
+   Cuerpo (JSON) requerido:
+   {
+     "nombre": "Sasha",        // Requerido (String)
+     "raza": "Siberian Husky", // Opcional (String)
+     "edad": 2,                // Opcional (Integer)
+     "peso": 22.4              // Opcional (Float)
+   }
+   
+   Respuesta exitosa (201 Created):
+   {
+     "id": 6,
+     "nombre": "Sasha",
+     "raza": "Siberian Husky",
+     "edad": 2,
+     "peso": 22.4,
+     "creado_en": "2026-07-13 16:05:00"
+   }
+
+---
+D) Actualizar datos de un perro
+   Método: PUT
+   Ruta: /api/perros/:id
+   Headers: Content-Type: application/json
+   Cuerpo (JSON) opcional (envía sólo lo que quieras modificar):
+   {
+     "nombre": "Firulais Editado",
+     "edad": 4
+   }
+   
+   Respuesta exitosa (200 OK):
+   {
+     "id": 1,
+     "nombre": "Firulais Editado",
+     "raza": "Mestizo",
+     "edad": 4,
+     "peso": 12.5,
+     "creado_en": "2026-07-13 16:00:00"
+   }
+
+---
+E) Eliminar un perro
+   Método: DELETE
+   Ruta: /api/perros/:id
+   
+   Ejemplo de URL:
+   http://localhost:3000/api/perros/1
+   
+   Respuesta exitosa (200 OK):
+   {
+     "mensaje": "El perro con ID 1 fue eliminado correctamente",
+     "perro": {
+       "id": 1,
+       "nombre": "Firulais",
+       "raza": "Mestizo",
+       "edad": 3,
+       "peso": 12.5,
+       "creado_en": "2026-07-13 16:00:00"
+     }
+   }
+
+------------------------------------------------------------------------
+4. EJEMPLOS DE PRUEBA CON CURL (LÍNEA DE COMANDOS)
+------------------------------------------------------------------------
+Si tienes curl instalado, puedes probar la API desde tu consola mientras el
+servidor esté corriendo:
+
+- Listar perros:
+  curl http://localhost:3000/api/perros
+
+- Crear un perro:
+  curl -X POST -H "Content-Type: application/json" -d "{\"nombre\":\"Rocky\",\"raza\":\"Boxer\",\"edad\":4,\"peso\":25.5}" http://localhost:3000/api/perros
+
+- Editar un perro:
+  curl -X PUT -H "Content-Type: application/json" -d "{\"edad\":5}" http://localhost:3000/api/perros/6
+
+- Eliminar un perro:
+  curl -X DELETE http://localhost:3000/api/perros/6
