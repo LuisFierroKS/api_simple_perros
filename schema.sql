@@ -1,11 +1,11 @@
 -- Creación de la tabla de perros
 CREATE TABLE IF NOT EXISTS perros (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nombre TEXT NOT NULL,
-    raza TEXT,
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    raza VARCHAR(100),
     edad INTEGER,
     peso REAL,
-    creado_en DATETIME DEFAULT CURRENT_TIMESTAMP
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Datos iniciales de prueba

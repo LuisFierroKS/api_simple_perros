@@ -2,7 +2,7 @@
              INSTRUCCIONES DE USO - API SIMPLE DE PERROS 🐶
 ========================================================================
 
-Esta es una API REST simple construida con Node.js, Express y SQLite para 
+Esta es una API REST simple construida con Node.js, Express y PostgreSQL para 
 gestionar información de perros.
 
 ------------------------------------------------------------------------
@@ -26,8 +26,9 @@ C) Iniciar el servidor:
 
 El servidor se iniciará en: http://localhost:3000
 
-*Nota: La primera vez que inicies el servidor, se creará automáticamente el 
-archivo "perros.db" y se llenará con 5 perros de prueba basándose en el script "schema.sql".*
+*Nota: La API está configurada para conectarse a una base de datos PostgreSQL de Render. 
+La primera vez que inicies el servidor, se creará automáticamente la tabla "perros" 
+si no existe y se llenará con 5 perros de prueba basándose en el script "schema.sql".*
 
 ------------------------------------------------------------------------
 3. DETALLE DE LOS ENDPOINTS (RUTAS)
